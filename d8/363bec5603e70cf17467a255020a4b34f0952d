@@ -1,0 +1,19 @@
+WRITING.md
+  s_ec67aa0b9c651a::t_8cc4599ee90d3f 1-141
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d8363bec5603e70cf17467a255020a4b34f0952d",
+  "prompts": {},
+  "sessions": {
+    "s_ec67aa0b9c651a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d122d8af-141e-4e14-bf6e-ba70f4a291d6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Michael Hung Ling Jing <lj.michaelhung@gmail.com>"
+    }
+  }
+}
