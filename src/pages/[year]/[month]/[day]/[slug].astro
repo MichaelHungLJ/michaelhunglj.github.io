@@ -1,0 +1,56 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+import { getPosts, postParams, postUrl, readingMinutes, longDate, type Post } from '../../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: postParams(post),
+    props: { post, older: posts[i + 1], newer: posts[i - 1] },
+  }));
+}
+
+interface Props {
+  post: Post;
+  older?: Post;
+  newer?: Post;
+}
+
+const { post, older, newer } = Astro.props;
+const { Content } = await render(post);
+const tagHref = (t: string) => `/?tag=${encodeURIComponent(t)}`;
+---
+
+<Base title={post.data.title} current="writing">
+  <article class="article">
+    <a class="back" href="/">← All writing</a>
+    <h1>{post.data.title}</h1>
+    <div class="meta">
+      <time datetime={post.data.date.toISOString().slice(0, 10)}>{longDate(post.data.date)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{readingMinutes(post.body)} min read</span>
+      {
+        post.data.tags.length > 0 && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span style="display: flex; gap: 10px">
+              {post.data.tags.map((t) => (
+                <a href={tagHref(t)}>#{t}</a>
+              ))}
+            </span>
+          </>
+        )
+      }
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  <nav class="pager" aria-label="More posts">
+    {older ? <a href={postUrl(older)}>← {older.data.title}</a> : <span />}
+    {newer ? <a href={postUrl(newer)}>{newer.data.title} →</a> : <a href="/">All writing →</a>}
+  </nav>
+</Base>

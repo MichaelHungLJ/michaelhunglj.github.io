@@ -1,5 +1,15 @@
-_site
-.sass-cache
-.jekyll-cache
+# Astro
+node_modules/
+dist/
+.astro/
+
+# macOS
+.DS_Store
+
+# Old Jekyll build output (safe to delete locally)
+_site/
+.sass-cache/
+.jekyll-cache/
 .jekyll-metadata
-vendor
+vendor/
+.bundle/

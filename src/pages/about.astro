@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+import { getPosts, tagCounts } from '../lib/posts';
+
+const tags = tagCounts(await getPosts());
+---
+
+<Base title="About" current="about">
+  <main>
+    <section class="intro">
+      <h1>Hi, I'm Michael.</h1>
+      <p class="lede">{SITE.tagline}</p>
+    </section>
+
+    <div class="prose" style="margin-top: 40px">
+      <p>
+        I studied Applied Mathematics and now work as an Android developer in Singapore. Lately I've been
+        exploring Kotlin and LangChain.
+      </p>
+      <p>
+        This is my journal. I write to think more clearly about my work, the books I read, and the things I'd do
+        differently next time.
+      </p>
+    </div>
+
+    {
+      tags.length > 0 && (
+        <section class="section">
+          <h2>What I write about</h2>
+          {tags.map(([tag, count]) => (
+            <div class="topic-row">
+              <a href={`/?tag=${encodeURIComponent(tag)}`}>#{tag}</a>
+              <span>
+                {count} {count === 1 ? 'post' : 'posts'}
+              </span>
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    <section class="section">
+      <h2>Elsewhere</h2>
+      <div class="links">
+        {SITE.links.map((l) => <a href={l.href} rel="me">{l.label}</a>)}
+      </div>
+    </section>
+  </main>
+</Base>
