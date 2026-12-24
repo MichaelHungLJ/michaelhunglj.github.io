@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, postUrl, tagCounts, shortDate } from '../lib/posts';
+
+const posts = await getPosts();
+const tags = tagCounts(posts);
+
+const years = new Map<number, typeof posts>();
+for (const p of posts) {
+  const y = p.data.date.getUTCFullYear();
+  if (!years.has(y)) years.set(y, []);
+  years.get(y)!.push(p);
+}
+---
+
+<Base current="writing">
+  <nav class="tag-bar" aria-label="Filter by tag">
+    <button class="tag-pill" type="button" data-tag="" aria-pressed="true">
+      All<span class="count">{posts.length}</span>
+    </button>
+    {
+      tags.map(([tag, count]) => (
+        <button class="tag-pill" type="button" data-tag={tag} aria-pressed="false">
+          {tag}<span class="count">{count}</span>
+        </button>
+      ))
+    }
+  </nav>
+
+  <p class="summary" aria-live="polite" data-total={posts.length}>
+    {posts.length} {posts.length === 1 ? 'post' : 'posts'}
+  </p>
+
+  <main>
+    {
+      [...years.entries()].map(([year, list]) => (
+        <section class="year" data-year>
+          <h2>{year}</h2>
+          <ul class="posts">
+            {list.map((p) => (
+              <li class="post-row" data-tags={JSON.stringify(p.data.tags)}>
+                <time datetime={p.data.date.toISOString().slice(0, 10)}>{shortDate(p.data.date)}</time>
+                <div class="post-main">
+                  <a class="post-title" href={postUrl(p)}>
+                    {p.data.title}
+                    {p.data.draft && ' (draft)'}
+                  </a>
+                  <span class="post-tags">
+                    {p.data.tags.map((t) => (
+                      <button class="tag-link" type="button" data-tag={t}>
+                        #{t}
+                      </button>
+                    ))}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </main>
+</Base>
+
+<script>
+  const pills = [...document.querySelectorAll<HTMLButtonElement>('.tag-pill')];
+  const tagLinks = [...document.querySelectorAll<HTMLButtonElement>('.tag-link')];
+  const rows = [...document.querySelectorAll<HTMLLIElement>('.post-row')];
+  const years = [...document.querySelectorAll<HTMLElement>('[data-year]')];
+  const summary = document.querySelector<HTMLElement>('.summary')!;
+  const total = Number(summary.dataset.total);
+
+  function apply(tag: string) {
+    // Unknown tag in the URL (e.g. a typo): fall back to showing everything.
+    if (tag && !pills.some((p) => p.dataset.tag === tag)) tag = '';
+
+    pills.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.tag === tag)));
+    tagLinks.forEach((l) => l.classList.toggle('active', !!tag && l.dataset.tag === tag));
+
+    let shown = 0;
+    rows.forEach((r) => {
+      const match = !tag || (JSON.parse(r.dataset.tags || '[]') as string[]).includes(tag);
+      r.hidden = !match;
+      if (match) shown++;
+    });
+    years.forEach((y) => (y.hidden = !y.querySelector('.post-row:not([hidden])')));
+
+    summary.textContent = tag
+      ? `${shown} ${shown === 1 ? 'post' : 'posts'} tagged #${tag} — click the tag again to clear`
+      : `${total} ${total === 1 ? 'post' : 'posts'}`;
+  }
+
+  function select(tag: string) {
+    const current = new URLSearchParams(location.search).get('tag') ?? '';
+    const next = tag === current ? '' : tag;
+    const url = new URL(location.href);
+    if (next) url.searchParams.set('tag', next);
+    else url.searchParams.delete('tag');
+    history.replaceState(null, '', url);
+    apply(next);
+  }
+
+  [...pills, ...tagLinks].forEach((el) => el.addEventListener('click', () => select(el.dataset.tag ?? '')));
+  apply(new URLSearchParams(location.search).get('tag') ?? '');
+</script>

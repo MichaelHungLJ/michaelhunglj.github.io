@@ -1,0 +1,14 @@
+{
+  "name": "michaelhunglj-blog",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "new": "node scripts/new-post.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  }
+}
