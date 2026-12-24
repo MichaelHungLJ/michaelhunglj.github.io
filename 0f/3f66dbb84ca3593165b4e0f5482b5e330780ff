@@ -1,0 +1,47 @@
+astro.config.mjs
+  s_ec67aa0b9c651a::t_2bd24bb63ee86f 1-16
+src/lib/posts.ts
+  s_ec67aa0b9c651a::t_2bd24bb63ee86f 1-43
+src/pages/about.astro
+  s_ec67aa0b9c651a::t_f27190e758b0ba 1-50
+src/pages/index.astro
+  s_ec67aa0b9c651a::t_c2e8239861870c 1-105
+.gitignore
+  s_ec67aa0b9c651a::t_4bf7e17b03a09a 1-12,14-15
+src/layouts/Base.astro
+  s_ec67aa0b9c651a::t_8e4221b35bdaba 1-75
+.github/workflows/deploy.yml
+  s_ec67aa0b9c651a::t_3330e44ede553e 1-35
+scripts/new-post.mjs
+  s_ec67aa0b9c651a::t_3330e44ede553e 1-33
+src/site.ts
+  s_ec67aa0b9c651a::t_2bd24bb63ee86f 1-7
+src/content.config.ts
+  s_ec67aa0b9c651a::t_2bd24bb63ee86f 1-23
+package.json
+  s_ec67aa0b9c651a::t_d10ce3d5d04f8a 1-14
+src/styles/global.css
+  s_ec67aa0b9c651a::t_51ac70a54aa57b 1-165
+src/pages/[year]/[month]/[day]/[slug].astro
+  s_ec67aa0b9c651a::t_82c5b46e63abcc 1-56
+package-lock.json
+  s_ec67aa0b9c651a::t_d190e43260faf4 1-4049
+src/content/posts/_template.md
+  s_ec67aa0b9c651a::t_e720da9dd31713 1-99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0f3f66dbb84ca3593165b4e0f5482b5e330780ff",
+  "prompts": {},
+  "sessions": {
+    "s_ec67aa0b9c651a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d122d8af-141e-4e14-bf6e-ba70f4a291d6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Michael Hung Ling Jing <lj.michaelhung@gmail.com>"
+    }
+  }
+}
