@@ -86,7 +86,7 @@ for (const p of posts) {
     years.forEach((y) => (y.hidden = !y.querySelector('.post-row:not([hidden])')));
 
     summary.textContent = tag
-      ? `${shown} ${shown === 1 ? 'post' : 'posts'} tagged #${tag} — click the tag again to clear`
+      ? `${shown} ${shown === 1 ? 'post' : 'posts'} tagged #${tag}`
       : `${total} ${total === 1 ? 'post' : 'posts'}`;
   }
 
