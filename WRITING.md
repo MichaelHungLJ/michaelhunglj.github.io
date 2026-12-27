@@ -128,7 +128,7 @@ There's a longer example with every element in `src/content/posts/_template.md`.
 
 | What | Where |
 |---|---|
-| Site name, tagline, GitHub link | `src/site.ts` |
+| Site name, description, GitHub link | `src/site.ts` |
 | About page text | `src/pages/about.astro` |
 | Colours and fonts | `src/styles/global.css` (light colours at the top, dark below) |
 
